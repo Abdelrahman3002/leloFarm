@@ -1,0 +1,187 @@
+/* ============================
+   Map Screen Back Button (SVG only)
+   ============================ */
+.back-button-holder {
+  position: absolute;
+  top: 24px;
+  left: 24px; /* RTL: left means right side visually */
+  z-index: 100;
+  display: inline-block;
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 0;
+  transition: transform 0.2s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.back-button-holder:active {
+  transform: scale(0.96);
+}
+
+.back-button-icon {
+  width: clamp(108px, 22vw, 180px);
+  height: auto;
+  display: block;
+  max-width: 100vw;
+  transition: transform 0.15s ease;
+  animation: breathe 3s ease-in-out infinite;
+}
+
+.back-button-holder:active .back-button-icon {
+  transform: scale(0.94) rotate(-2deg);
+}
+
+.back-button:active {
+  transform: scale(0.94);
+}
+
+.back-button svg {
+  width: 28px;
+  height: 28px;
+  fill: var(--charcoal);
+}
+
+/* ============================
+   Map Background
+   ============================ */
+.map-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+}
+
+.map-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* ============================
+   Stage Cards (5 game stages on Map)
+   ============================ */
+.stage-cards {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  flex-direction: row;
+  direction: ltr; /* force left-to-right card order for the wave */
+  align-items: center;
+  justify-content: center;
+  gap: clamp(12px, 3vw, 28px);
+  width: 100%;
+  max-width: none;
+  padding: 0 clamp(16px, 4vw, 32px);
+  margin: auto;
+  overflow-x: visible;
+  scrollbar-width: none;
+}
+
+.stage-cards::-webkit-scrollbar {
+  display: none;
+}
+
+.stage-card-holder {
+  position: relative;
+  display: inline-block;
+  cursor: pointer;
+  background: #FFD59E; /* Apricot - Stage 1 */
+  border: none;
+  padding: 0;
+  border-radius: 24px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  -webkit-tap-highlight-color: transparent;
+  /* Ensure minimum touch target 80x80 */
+  min-width: 100px;
+  min-height: 100px;
+  /* Shadow for clickable feel - breathes with card */
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12), 0 4px 8px rgba(0, 0, 0, 0.08);
+  /* Breathing wave animation - staggered delay for left-to-right wave */
+  animation: breathe-card 3s ease-in-out infinite;
+}
+
+.stage-card-holder:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.15), 0 6px 12px rgba(0, 0, 0, 0.1);
+}
+
+.stage-card-holder:active {
+  transform: scale(0.96) translateY(0);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1), 0 2px 4px rgba(0, 0, 0, 0.06);
+}
+
+.stage-card-holder:focus-visible {
+  outline: 3px solid var(--mint-primary);
+  outline-offset: 4px;
+}
+
+.stage-card-svg {
+  display: block;
+  width: clamp(160px, 20vw, 220px);
+  height: auto;
+  aspect-ratio: 179 / 250;
+  border-radius: 24px;
+  transition: transform 0.15s ease;
+}
+
+.stage-card-holder:active .stage-card-svg {
+  transform: scale(0.94) rotate(-2deg);
+}
+
+/* Pastel background for each stage card */
+.stage-card-holder.stage-card-1 { background: #FFD59E; }
+.stage-card-holder.stage-card-2 { background: #FFE082; }
+.stage-card-holder.stage-card-3 { background: #C8E6C9; }
+.stage-card-holder.stage-card-4 { background: #80CBC4; }
+.stage-card-holder.stage-card-5 { background: #FFCCBC; }
+
+/* Staggered breathing delays for wave effect */
+.stage-card-1 { animation-delay: 0s; }
+.stage-card-2 { animation-delay: 0.75s; }
+.stage-card-3 { animation-delay: 1.5s; }
+.stage-card-4 { animation-delay: 2.25s; }
+.stage-card-5 { animation-delay: 3.0s; }
+
+/* Scale-only breathe animation for transparent SVGs (bunny, back button) */
+@keyframes breathe {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+/* Separate shadow + scale animation just for rectangular stage cards */
+@keyframes breathe-card {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12), 0 4px 8px rgba(0, 0, 0, 0.08);
+  }
+  50% {
+    transform: scale(1.05);
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.18), 0 8px 16px rgba(0, 0, 0, 0.12);
+  }
+}
+
+/* ============================
+   Responsive for Stage Cards
+   ============================ */
+@media (max-width: 768px) {
+  .stage-cards {
+    gap: 10px;
+    padding: 0 12px;
+  }
+  .stage-card-svg {
+    width: clamp(120px, 25vw, 160px);
+  }
+}
+
+@media (min-width: 1024px) {
+  .stage-card-svg {
+    width: 200px;
+  }
+}

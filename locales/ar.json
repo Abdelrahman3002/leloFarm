@@ -1,0 +1,29 @@
+{
+  "appTitle": "صغار الحيوانات",
+  "stageSelectTitle": "اختر مرحلة",
+  "instructionListen": "اسمع النداء",
+  "stageNames": {
+    "1": "الخروف الصغير",
+    "2": "الكتكوت الصغير",
+    "3": "البطة الصغيرة",
+    "4": "العجل الصغير",
+    "5": "المهر الصغير"
+  },
+  "stageSounds": {
+    "1": "baa",
+    "2": "cheep",
+    "3": "quack",
+    "4": "moo",
+    "5": "neigh"
+  },
+  "hidingSpots": {
+    "1": "bush",
+    "2": "haystack",
+    "3": "pond-reeds",
+    "4": "barn-door",
+    "5": "fence"
+  },
+  "congrats": "أحسنت!",
+  "next": "التالي",
+  "back": "رجوع"
+}
