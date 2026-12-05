@@ -86,11 +86,11 @@ AI agents working on this codebase **MUST** adhere to these child-friendly desig
 
 ---
 
-## 5. Recommended Tech Stack & Architecture
-- **Frontend:** Vanilla HTML5/CSS3/JS or React + Tailwind CSS (keep dependencies minimal for fast loading and offline reliability).
-- **Graphics:** Inline custom SVG illustrations for the farm background, bushes, and baby animal characters so they scale crisply at any resolution without external asset loading delays.
-- **Audio:** Web Audio API synthesizer + lightweight `.mp3`/`.ogg` animal sound effects with a visual fallback (ripples/musical notes) in case device audio is muted.
-- **State Management:** Simple centralized state object persisted in `localStorage`:
+## 5. Tech Stack & Architecture (current implementation)
+- **Framework:** Flutter (Dart) — single codebase that runs in the browser (`flutter build web`) and on mobile/desktop.
+- **Graphics:** Custom SVG assets rendered with `flutter_svg` (`assets/svg/...`) so they scale crisply at any resolution.
+- **Audio:** `audioplayers` playing lightweight `.mp3` sound effects, with a visual fallback (ripples/musical notes) in case device audio is muted.
+- **State Management:** `GameStateNotifier` (`ChangeNotifier`) persisted via `shared_preferences` (the Flutter equivalent of `localStorage`) under key `animalFriendsRescue`:
   ```json
   {
     "currentScreen": "HOME",
@@ -99,6 +99,8 @@ AI agents working on this codebase **MUST** adhere to these child-friendly desig
     "stars": 0
   }
   ```
+- **Responsive Layout:** `Responsive.of(context)` (`lib/utils/responsive.dart`) scales every padding, `Positioned` offset, box size, font, icon and radius from the real screen size against a `1376 × 768` reference design. Use `w()` (horizontal), `h()` (vertical) and `s()` (uniform) instead of hardcoded pixel values.
+- **Layering:** each screen is a `Stack` with the full-screen background as the first child, so interactive cards/buttons always render on top.
 
 ---
 
@@ -106,21 +108,21 @@ AI agents working on this codebase **MUST** adhere to these child-friendly desig
 Execute these steps sequentially. Verify each step before moving to the next:
 
 - **Step 1: Project Setup & Theme Foundation**
-  - Set up the RTL Arabic layout (`dir="rtl"`), load the rounded Arabic font (*Baloo Bhaijaan 2* or *Cairo*), and define CSS custom properties for the pastel color palette.
-  - Build the reusable **Farm Background Component** (sky, clouds, rolling hills, distant barn, wooden fence).
+  - Set up the RTL Arabic layout (`Directionality` → `TextDirection.rtl`), bundle the rounded Arabic font (*Baloo Bhaijaan 2*), and define the pastel palette tokens in `theme/app_colors.dart`.
+  - Provide the reusable **Farm Background** SVGs (sky, clouds, rolling hills, distant barn, wooden fence).
 - **Step 2: Custom SVG Characters & Reusable UI Components**
-  - Create clean, flat-vector SVG components for the characters: **Baby Bunny**, **Baby Chick**, **Baby Lamb**, **Baby Duckling**, plus the remaining stage animals.
-  - Build the **Character-Held Button** wrapper component (supports icon-only display, spring click physics, and character overlay).
-  - Build the top **HUD** (Star Counter + Chick-held Back Button).
+  - Provide clean, flat-vector SVG components for the characters: **Baby Bunny**, **Baby Chick**, **Baby Lamb**, **Baby Duckling**, plus the remaining stage animals.
+  - Build the **Character-Held Button** widget (`CharacterHeldButton`) — icon-only, breathing/press animations, large hit target.
+  - Build the top **HUD** (`StarCounter`) and the responsive `Responsive` sizing helper.
 - **Step 3: Screen 1 (Main Screen) & Screen 2 (Stage Select)**
-  - Implement `HOME` screen with title `"صغار الحيوانات"` and Bunny-held Play button.
-  - Implement `STAGE_SELECT` screen with title `"اختر مرحلة"` and the 5 horizontal pastel stage cards.
-  - Wire up screen transitions and `localStorage` star progress.
+  - Implement `HomeScreen` with the Bunny-held Play button.
+  - Implement `MapScreen` with the 5 horizontal pastel stage cards (responsive, star badge when completed).
+  - Wire up named-route transitions and `shared_preferences` star progress.
 - **Step 4: Screen 3 (Gameplay Mechanics & Audio/Visual Cues)**
-  - Implement `GAMEPLAY` screen with `"اسمع النداء"`, the hiding bush with animated sound ripples, Bunny guide, Chick-held Sound button, and Animal-held Rescue button.
-  - Add Web Audio / sound playback when tapping the Sound button or the bush.
+  - Implement `GameplayScreen` with `"اسمع النداء"`, the hiding spot with animated sound ripples, Bunny guide, Chick-held Sound button, and Animal-held Rescue button.
+  - Add `audioplayers` playback when tapping the Sound button or the bush.
 - **Step 5: Stage Variety & Celebration Flow**
   - Configure all 5 stages with unique baby animals, distinct sounds, and gentle hiding spots.
   - Build the **Rescue Celebration Overlay** (happy animal jump, pastel confetti, star earned chime, and smooth transition back to Stage Select or Next Stage).
 - **Step 6: Polish & Child-Safety QA**
-  - Ensure all buttons have large touch targets, prevent accidental double-clicks/text selection (`user-select: none`), and verify responsive scaling on both tablets (iPad landscape) and desktop screens.
+  - Ensure all buttons have large touch targets, guard against accidental double-taps, and verify responsive scaling on phones, tablets (iPad landscape) and desktop browsers.
